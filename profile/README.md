@@ -1,8 +1,8 @@
 # Minigraf
 
-**The SQLite of bi-temporal graph databases** — embedded, single-file, zero configuration.
+Minigraf is an embedded bitemporal graph database that stores data in one file.
 
-A tiny Rust library that gives any application a persistent, queryable graph store with full time-travel history. No server. No setup. One `.graph` file.
+Add Minigraf to a Rust application to query a local graph and its history. No database server is required.
 
 **[Try it in your browser →](https://minigraf-playground.vercel.app/)**
 
@@ -22,7 +22,7 @@ A tiny Rust library that gives any application a persistent, queryable graph sto
                [?e :works-at ?company]])
 ```
 
-Minigraf tracks **two independent time axes** — when something was true in the world, and when you recorded it — so you can always answer *"what did we know, and when did we know it?"*
+For each fact, Minigraf tracks when it was true and when it was recorded. You can query either time.
 
 ---
 
