@@ -1,0 +1,22 @@
+name: Traffic Archive Tests
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/traffic-snapshot.yml'
+      - '.github/workflows/traffic-archive-tests.yml'
+      - 'tools/update-traffic-gist.py'
+      - 'tests/test_traffic_archive.py'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_traffic_archive.py -v
