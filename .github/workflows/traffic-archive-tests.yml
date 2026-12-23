@@ -5,8 +5,10 @@ on:
     paths:
       - '.github/workflows/traffic-snapshot.yml'
       - '.github/workflows/traffic-archive-tests.yml'
+      - 'tools/capture-traffic.sh'
       - 'tools/update-traffic-gist.py'
       - 'tests/test_traffic_archive.py'
+      - 'tests/test_traffic_collector.py'
 
 permissions:
   contents: read
@@ -20,3 +22,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/test_traffic_archive.py -v
+      - run: python3 tests/test_traffic_collector.py -v
